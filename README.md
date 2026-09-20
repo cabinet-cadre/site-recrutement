@@ -43,7 +43,8 @@ pied de page. Toute évolution de l'entité doit y être reportée.
 
 ## Points restant à suivre
 
-- Le nom « CADRE » est également utilisé par un concurrent lyonnais. La marque
-  de ce site est arrêtée à Cabinet CADRE, mais le sujet reste à surveiller.
+- La marque est **Cabinet CADRE**, déposée. Un concurrent lyonnais utilise le
+  nom « CADRE » seul : employer la marque sous sa forme complète et constante,
+  « Cabinet CADRE », et non « CADRE » isolé, est ce qui protège le mieux.
 - L'adresse `recrutement@cabinet-cadre.fr` doit rester active et relevée : les
   candidatures n'arrivent que par là, il n'y a aucun formulaire sur le site.
