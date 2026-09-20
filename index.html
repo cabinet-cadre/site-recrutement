@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rejoindre l'équipe | Développement commercial pour la rénovation énergétique</title>
+  <meta name="description" content="Nous aidons les acteurs du solaire, de la pompe à chaleur et de la climatisation à trouver de nouveaux clients et à augmenter leur chiffre d'affaires. En B2C, B2B et événementiel. On recrute.">
+
+  <style>
+    /* =========================================================
+       PALETTE, reprise de la première version :
+       bleu nuit encre, crème papier, accent laiton doré.
+       ========================================================= */
+    :root {
+      --bg: #fbf8f1;           /* crème clair, fond principal */
+      --bg-alt: #f3eee4;       /* crème un peu plus profond, sections/cartes */
+      --ink: #141a20;          /* bleu nuit / encre, sections sombres */
+      --ink-soft: #1e2730;     /* encre un peu plus claire */
+      --text: #141a20;         /* texte principal */
+      --text-soft: #5f5a4d;    /* gris chaud secondaire */
+      --brass: #b0813c;        /* laiton / ocre, accent sur fond clair */
+      --brass-light: #c9a05a;  /* laiton clair, accent sur fond sombre */
+      --line: rgba(20, 26, 32, 0.14);
+      --line-dark: rgba(243, 238, 228, 0.20);
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --maxw: 1080px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; }
+    a { color: inherit; text-decoration: none; }
+
+    .eyebrow { font-size: 0.92rem; font-weight: 600; color: var(--brass); letter-spacing: 0.02em; display: inline-block; margin-bottom: 12px; }
+
+    /* ===================== BOUTONS ET LIENS ===================== */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--sans); font-weight: 600; font-size: 1.02rem;
+      padding: 13px 28px; border-radius: 980px;
+      background: var(--ink); color: var(--bg); border: 1.5px solid var(--ink); cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { background: var(--ink-soft); border-color: var(--ink-soft); transform: translateY(-1px); }
+    .btn--white { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+    .btn--white:hover { background: #fff; border-color: #fff; }
+    .btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .btn--ghost:hover { background: var(--ink); color: var(--bg); }
+    .link { display: inline-flex; align-items: center; gap: 4px; color: var(--brass-light); font-weight: 600; font-size: 1.02rem; }
+    .link:hover { text-decoration: underline; }
+    .link::after { content: '›'; font-size: 1.2em; line-height: 1; transform: translateY(-1px); }
+
+    /* ===================== EN-TETE ===================== */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(251,248,241,0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo svg { width: 24px; height: 24px; }
+    .logo-name { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.02em; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { font-size: 0.88rem; font-weight: 500; color: var(--text); opacity: 0.85; transition: all 0.2s; }
+    .nav-links a:hover { opacity: 1; color: var(--brass); }
+    .nav-cta { display: flex; align-items: center; gap: 18px; }
+    .nav-cta .btn { padding: 8px 20px; font-size: 0.9rem; }
+    .menu-toggle { display: none; background: none; border: none; cursor: pointer; }
+    .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); margin: 5px 0; transition: 0.3s; }
+
+    /* ===================== SECTIONS SOMBRES (encre) ===================== */
+    .dark { background: var(--ink); color: var(--bg); }
+    .dark h1, .dark h2, .dark h3 { color: var(--bg); }
+    .dark .section-head p, .dark .hero-lead, .dark p { color: rgba(243,238,228,0.74); }
+    .dark .eyebrow { color: var(--brass-light); }
+
+    /* ===================== HERO ===================== */
+    .hero { text-align: center; padding: 104px 0 96px; }
+    .hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.6rem); margin-bottom: 22px; }
+    .hero h1 .hl { color: var(--brass-light); }
+    .hero-lead { font-size: clamp(1.15rem, 2.4vw, 1.55rem); max-width: 680px; margin: 0 auto 34px; font-weight: 400; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 22px; align-items: center; }
+    .hero .btn { background: var(--brass); border-color: var(--brass); color: #fff; }
+    .hero .btn:hover { background: var(--brass-light); border-color: var(--brass-light); }
+    .hero-facts { display: flex; justify-content: center; flex-wrap: wrap; gap: 56px; margin-top: 74px; }
+    .fact-num { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.02em; color: var(--bg); }
+    .fact-num.blue { color: var(--brass-light); }
+    .fact-lbl { font-size: 0.92rem; color: rgba(243,238,228,0.7); margin-top: 4px; }
+
+    .rl { opacity: 0; transform: translateY(18px); animation: rise 0.8s cubic-bezier(.16,.84,.44,1) forwards; }
+    .d1{animation-delay:.05s} .d2{animation-delay:.15s} .d3{animation-delay:.25s} .d4{animation-delay:.36s}
+    @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+    /* ===================== SECTIONS GENERIQUES ===================== */
+    .pad { padding: 100px 0; }
+    .alt { background: var(--bg-alt); }
+    .section-head { max-width: 720px; margin: 0 auto 60px; text-align: center; }
+    .section-head h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+    .section-head p { margin-top: 18px; font-size: 1.2rem; color: var(--text-soft); font-weight: 400; }
+
+    /* ===================== NOTRE METIER ===================== */
+    .metier-intro { max-width: 800px; margin: 0 auto 58px; text-align: center; }
+    .metier-intro h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); margin-bottom: 22px; }
+    .metier-intro p { font-size: 1.32rem; color: var(--text-soft); font-weight: 400; }
+    .metier-intro b { color: var(--text); font-weight: 600; }
+    .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .channel { background: var(--ink); color: var(--bg); border-radius: 22px; padding: 38px 30px; transition: transform 0.25s ease; }
+    .channel:hover { transform: translateY(-5px); }
+    .channel .tag { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; color: var(--bg); }
+    .channel .tag span { color: var(--brass-light); }
+    .channel h3 { font-size: 1.15rem; margin: 14px 0 10px; color: var(--bg); }
+    .channel p { font-size: 0.98rem; color: rgba(243,238,228,0.72); }
+
+    /* ===================== STATEMENT CULTURE ===================== */
+    .statement { text-align: center; padding: 130px 0; }
+    .statement p { font-size: clamp(1.9rem, 4.6vw, 3.1rem); font-weight: 700; letter-spacing: -0.02em; max-width: 900px; margin: 0 auto; line-height: 1.12; color: var(--bg); }
+    .statement p b { color: var(--brass-light); font-weight: 700; }
+
+    /* ===================== ATOUTS ===================== */
+    .perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .perk { background: var(--bg-alt); border-radius: 22px; padding: 32px 26px; transition: transform 0.25s ease; }
+    .perk:hover { transform: translateY(-4px); }
+    .perk-ico { width: 40px; height: 40px; margin-bottom: 18px; color: var(--brass); }
+    .perk h3 { font-size: 1.18rem; margin-bottom: 9px; }
+    .perk p { font-size: 0.96rem; color: var(--text-soft); }
+
+    /* ===================== PARCOURS ===================== */
+    .ladder { max-width: 900px; margin: 0 auto; border-top: 1px solid var(--line-dark); }
+    .rung { display: grid; grid-template-columns: 96px 1fr 130px; align-items: center; gap: 26px;
+      padding: 28px 6px; border-bottom: 1px solid var(--line-dark); transition: padding-left 0.25s ease, background 0.25s ease; }
+    .rung:hover { padding-left: 16px; background: var(--ink-soft); }
+    .rung-lvl { font-size: 0.82rem; font-weight: 700; color: rgba(243,238,228,0.5); letter-spacing: 0.04em; }
+    .rung-body h3 { font-size: 1.5rem; margin-bottom: 5px; color: var(--bg); }
+    .rung-body p { color: rgba(243,238,228,0.74); font-size: 0.98rem; max-width: 560px; }
+    .rung-bar { height: 6px; background: rgba(243,238,228,0.16); border-radius: 3px; overflow: hidden; }
+    .rung-bar i { display: block; height: 100%; background: var(--brass-light); border-radius: 3px; }
+    .rung--top { background: rgba(201,160,90,0.12); }
+    .rung--top h3 { color: var(--brass-light); }
+
+    /* ===================== REMUNERATION ===================== */
+    .remu-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; align-items: start; max-width: 960px; margin: 0 auto; }
+    .setter-card { background: var(--ink); color: var(--bg); border-radius: 22px; padding: 40px 36px; }
+    .setter-card .eyebrow { color: var(--brass-light); }
+    .setter-card .big { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 14px; color: var(--brass-light); }
+    .setter-card p { color: rgba(243,238,228,0.78); }
+    .setter-note { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(243,238,228,0.18); font-size: 0.9rem; color: rgba(243,238,228,0.62); }
+    .tbl-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 16px; }
+    table.bareme { width: 100%; border-collapse: collapse; }
+    table.bareme th, table.bareme td { text-align: left; padding: 14px 8px; border-bottom: 1px solid var(--line); }
+    table.bareme th { font-size: 0.82rem; color: var(--text-soft); font-weight: 500; }
+    table.bareme td { font-size: 1.02rem; font-weight: 500; }
+    .cbar { display: inline-block; width: 160px; max-width: 42vw; height: 8px; background: #e3ddcd; border-radius: 4px; overflow: hidden; vertical-align: middle; }
+    .cbar i { display: block; height: 100%; background: var(--brass); border-radius: 4px; }
+    td.barcell { text-align: right; }
+    .remu-foot { margin-top: 20px; font-size: 0.92rem; color: var(--text-soft); }
+
+    /* ===================== FORMATION CADRE ===================== */
+    .cadre-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; max-width: 980px; margin: 0 auto; }
+    .cadre-col { background: var(--bg); border-radius: 20px; padding: 30px 22px; text-align: center; }
+    .cadre-l { font-size: 2.6rem; font-weight: 700; color: var(--brass); line-height: 1; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .cadre-col h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .cadre-col p { font-size: 0.9rem; color: var(--text-soft); }
+
+    /* ===================== POSTES ===================== */
+    .poste { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center;
+      background: var(--bg-alt); border-radius: 22px; padding: 34px 34px; margin-bottom: 18px; }
+    .poste-tag { font-size: 0.88rem; color: var(--brass); font-weight: 600; margin-bottom: 10px; }
+    .poste h3 { font-size: 1.5rem; margin-bottom: 10px; }
+    .poste p { color: var(--text-soft); max-width: 660px; font-size: 0.98rem; }
+    .poste ul { margin: 12px 0 0; padding-left: 18px; color: var(--text-soft); font-size: 0.95rem; }
+    .poste li { margin-bottom: 4px; }
+    .poste .btn { white-space: nowrap; }
+
+    /* ===================== PROCESSUS ===================== */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; max-width: 980px; margin: 0 auto; }
+    .step .n { font-size: 2.6rem; font-weight: 700; color: var(--brass-light); letter-spacing: -0.02em; }
+    .step h3 { font-size: 1.15rem; margin: 10px 0 8px; color: var(--bg); }
+    .step p { font-size: 0.95rem; color: rgba(243,238,228,0.74); }
+
+    /* ===================== CANDIDATER (encre) ===================== */
+    .apply { background: var(--ink); color: var(--bg); text-align: center; }
+    .apply .eyebrow { color: var(--brass-light); }
+    .apply h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); color: var(--bg); margin-bottom: 18px; }
+    .apply p { color: rgba(243,238,228,0.8); max-width: 560px; margin: 0 auto 32px; font-size: 1.15rem; }
+    .apply-mail { font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 600; color: var(--brass-light); display: inline-block; margin-bottom: 32px; border-bottom: 2px solid transparent; transition: border-color 0.2s ease; }
+    .apply-mail:hover { border-color: var(--brass-light); }
+    .apply .btn { background: var(--brass); border-color: var(--brass); color: #fff; }
+    .apply .btn:hover { background: var(--brass-light); border-color: var(--brass-light); }
+
+    /* ===================== PIED DE PAGE ===================== */
+    footer { background: var(--ink); color: rgba(243,238,228,0.55); padding: 34px 0; font-size: 0.82rem; }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .foot .logo-name { color: var(--bg); font-size: 0.95rem; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+      .nav-links.open { display: flex; flex-direction: column; gap: 0; position: absolute; top: 60px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 6px 24px 20px; }
+      .nav-links.open a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+      .channels { grid-template-columns: 1fr; }
+      .perks { grid-template-columns: 1fr 1fr; }
+      .rung { grid-template-columns: 64px 1fr; }
+      .rung-bar { display: none; }
+      .remu-grid { grid-template-columns: 1fr; gap: 28px; }
+      .cadre-row { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .poste { grid-template-columns: 1fr; }
+      .hero-facts { gap: 36px; }
+    }
+    @media (max-width: 560px) {
+      .perks { grid-template-columns: 1fr; }
+      .cadre-row { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .nav-cta .btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== EN-TETE ===================== -->
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="logo" aria-label="Accueil">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M48 11 H12 V49 H48" stroke="#141a20" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+        <span class="logo-name">CADRE</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#metier">Notre métier</a>
+        <a href="#parcours">Le parcours</a>
+        <a href="#remu">La rémunération</a>
+        <a href="#postes">Les postes</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#candidater" class="btn">Postuler</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO (encre) ===================== -->
+  <section class="hero dark" id="top">
+    <div class="wrap">
+      <h1 class="rl d1">Apprenez à vendre.<br><span class="hl">Bâtissez une carrière.</span></h1>
+      <p class="hero-lead rl d2">
+        Rejoignez une équipe commerciale qui aide les acteurs du solaire, de la pompe à chaleur
+        et de la climatisation à conquérir de nouveaux clients.
+      </p>
+      <div class="hero-actions rl d3">
+        <a href="#candidater" class="btn">Postuler maintenant</a>
+        <a href="#metier" class="link">Découvrir le métier</a>
+      </div>
+      <div class="hero-facts rl d4">
+        <div><div class="fact-num">6 niveaux</div><div class="fact-lbl">De débutant à directeur associé</div></div>
+        <div><div class="fact-num blue">3 canaux</div><div class="fact-lbl">B2C, B2B et événementiel</div></div>
+        <div><div class="fact-num">Performance</div><div class="fact-lbl">Payé pour ce que vous produisez</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NOTRE METIER ===================== -->
+  <section class="pad" id="metier">
+    <div class="wrap">
+      <div class="metier-intro reveal">
+        <span class="eyebrow">Notre métier</span>
+        <h2>Nous faisons grandir les acteurs de la rénovation énergétique.</h2>
+        <p>
+          Solaire, pompe à chaleur, climatisation. Notre rôle est simple :
+          <b>leur trouver de nouveaux clients et augmenter leur chiffre d'affaires.</b>
+          Nous sommes leur force commerciale sur le terrain.
+        </p>
+      </div>
+      <div class="channels reveal">
+        <div class="channel">
+          <div class="tag">B<span>2</span>C</div>
+          <h3>Au contact des particuliers</h3>
+          <p>Nous allons directement au-devant des particuliers pour générer des ventes et des rendez-vous qualifiés.</p>
+        </div>
+        <div class="channel">
+          <div class="tag">B<span>2</span>B</div>
+          <h3>Auprès des professionnels</h3>
+          <p>Nous ouvrons des portes chez les professionnels et les prescripteurs pour développer de nouveaux comptes.</p>
+        </div>
+        <div class="channel">
+          <div class="tag">Événementiel</div>
+          <h3>Là où la demande se décide</h3>
+          <p>Nous captons des prospects sur le terrain, en galeries, foires et salons, au plus près de la décision d'achat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STATEMENT CULTURE (encre) ===================== -->
+  <section class="statement dark">
+    <div class="wrap">
+      <p class="reveal">
+        Animés par la <b>performance</b>. Une équipe jeune, dynamique et ambitieuse, qui avance vite et vise haut.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== POURQUOI NOUS REJOINDRE ===================== -->
+  <section class="pad">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Pourquoi nous rejoindre</span>
+        <h2>Un métier, un revenu, une trajectoire.</h2>
+        <p>Vous apprenez à vendre, vous êtes payé à votre performance, et vous montez aussi haut que votre travail vous porte.</p>
+      </div>
+      <div class="perks reveal">
+        <div class="perk">
+          <svg class="perk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <h3>Une vraie formation</h3>
+          <p>Vous apprenez la vente avec la méthode CADRE, éprouvée sur le terrain. Un savoir-faire qui reste le vôtre à vie.</p>
+        </div>
+        <div class="perk">
+          <svg class="perk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <h3>Une rémunération sans plafond</h3>
+          <p>Vous êtes payé à la performance, dès le premier rendez-vous qualifié. Plus vous produisez, plus vous gagnez.</p>
+        </div>
+        <div class="perk">
+          <svg class="perk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <h3>Une évolution claire</h3>
+          <p>Six niveaux, un chemin balisé. De la prospection jusqu'à devenir directeur associé, avec nous.</p>
+        </div>
+        <div class="perk">
+          <svg class="perk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></svg>
+          <h3>Un secteur porteur</h3>
+          <p>La rénovation énergétique est un marché en croissance, avec des produits utiles et une vraie demande.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PARCOURS (encre) ===================== -->
+  <section class="pad dark" id="parcours">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Le parcours d'évolution</span>
+        <h2>Tout le monde démarre au même endroit.</h2>
+        <p>Un parcours en six niveaux. Vous entrez comme setter, vous progressez à votre rythme, et rien ne limite votre montée.</p>
+      </div>
+      <div class="ladder reveal">
+        <div class="rung">
+          <div class="rung-lvl">NIVEAU 01</div>
+          <div class="rung-body"><h3>Setter</h3><p>Le point d'entrée. Vous prospectez et vous positionnez des rendez-vous qualifiés. C'est ici que tout le monde commence.</p></div>
+          <div class="rung-bar"><i style="width:16%"></i></div>
+        </div>
+        <div class="rung">
+          <div class="rung-lvl">NIVEAU 02</div>
+          <div class="rung-body"><h3>Closer</h3><p>La vente. Vous transformez les rendez-vous en contrats signés. Le cœur du métier et le plus fort levier de revenu.</p></div>
+          <div class="rung-bar"><i style="width:33%"></i></div>
+        </div>
+        <div class="rung">
+          <div class="rung-lvl">NIVEAU 03</div>
+          <div class="rung-body"><h3>Leader</h3><p>Vous encadrez une petite équipe et vous transmettez ce que vous avez appris, tout en continuant à produire.</p></div>
+          <div class="rung-bar"><i style="width:50%"></i></div>
+        </div>
+        <div class="rung">
+          <div class="rung-lvl">NIVEAU 04</div>
+          <div class="rung-body"><h3>Manageur</h3><p>Vous pilotez une équipe plus large, vous structurez l'activité et vous portez les résultats collectifs.</p></div>
+          <div class="rung-bar"><i style="width:66%"></i></div>
+        </div>
+        <div class="rung">
+          <div class="rung-lvl">NIVEAU 05</div>
+          <div class="rung-body"><h3>Directeur</h3><p>Vous dirigez votre propre structure. Nous investissons pour que vous ouvriez votre société et pilotiez votre activité en autonomie.</p></div>
+          <div class="rung-bar"><i style="width:83%"></i></div>
+        </div>
+        <div class="rung rung--top">
+          <div class="rung-lvl">NIVEAU 06</div>
+          <div class="rung-body"><h3>Directeur Associé</h3><p>L'aboutissement. Vous devenez associé du projet : vous partagez les décisions, les résultats et la croissance de l'entreprise que vous avez contribué à bâtir.</p></div>
+          <div class="rung-bar"><i style="width:100%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REMUNERATION ===================== -->
+  <section class="pad" id="remu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">La rémunération</span>
+        <h2>Transparente, à la performance.</h2>
+        <p>Pas de fixe qui plafonne. Vous êtes payé pour ce que vous produisez, du premier rendez-vous jusqu'à la vente.</p>
+      </div>
+      <div class="remu-grid reveal">
+        <div class="setter-card">
+          <span class="eyebrow">En tant que setter</span>
+          <div class="big">Payé au RDV</div>
+          <p>Vous êtes rémunéré pour chaque rendez-vous positionné, argumenté et qualifié, avant même la vente.</p>
+          <div class="setter-note">C'est ce qui vous permet de gagner de l'argent pendant que vous vous formez, dès vos premières semaines sur le terrain.</div>
+        </div>
+        <div>
+          <div class="tbl-title">En tant que closer, par installation vendue</div>
+          <table class="bareme">
+            <thead><tr><th>Puissance de l'installation</th><th style="text-align:right">Commission</th></tr></thead>
+            <tbody>
+              <tr><td>3 kWc</td><td class="barcell"><span class="cbar"><i style="width:18%"></i></span></td></tr>
+              <tr><td>5 kWc</td><td class="barcell"><span class="cbar"><i style="width:30%"></i></span></td></tr>
+              <tr><td>7 kWc</td><td class="barcell"><span class="cbar"><i style="width:46%"></i></span></td></tr>
+              <tr><td>9 kWc</td><td class="barcell"><span class="cbar"><i style="width:64%"></i></span></td></tr>
+              <tr><td>12 kWc</td><td class="barcell"><span class="cbar"><i style="width:82%"></i></span></td></tr>
+              <tr><td>18 kWc et +</td><td class="barcell"><span class="cbar"><i style="width:100%"></i></span></td></tr>
+            </tbody>
+          </table>
+          <p class="remu-foot">Votre commission progresse avec la puissance de l'installation vendue. Le détail de la grille vous est présenté lors de l'entretien. Statut d'indépendant, temps plein.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FORMATION CADRE ===================== -->
+  <section class="pad alt" id="formation">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">La formation</span>
+        <h2>Se former à vendre, en gagnant de l'argent.</h2>
+        <p>Pas besoin d'expérience. Vous êtes formé avec la méthode CADRE, cinq piliers qui structurent tout notre accompagnement.</p>
+      </div>
+      <div class="cadre-row reveal">
+        <div class="cadre-col"><div class="cadre-l">C</div><h3>Choisir</h3><p>On recrute les bons profils, motivés, pas seulement disponibles.</p></div>
+        <div class="cadre-col"><div class="cadre-l">A</div><h3>Accueillir</h3><p>Une intégration qui vous rend opérationnel vite, sans être lâché seul.</p></div>
+        <div class="cadre-col"><div class="cadre-l">D</div><h3>Développer</h3><p>Une montée en compétence continue, par la formation et le terrain.</p></div>
+        <div class="cadre-col"><div class="cadre-l">R</div><h3>Rythmer</h3><p>Une cadence d'activité claire qui installe les bons réflexes.</p></div>
+        <div class="cadre-col"><div class="cadre-l">E</div><h3>Engager</h3><p>Une posture professionnelle qui vous fait durer et progresser.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== POSTES ===================== -->
+  <section class="pad" id="postes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Les postes ouverts</span>
+        <h2>On recrute maintenant.</h2>
+      </div>
+      <div class="reveal">
+        <div class="poste">
+          <div>
+            <div class="poste-tag">Plusieurs postes · Indépendant temps plein</div>
+            <h3>Commercial indépendant</h3>
+            <p>Que vous débutiez ou que vous ayez déjà de l'expérience, vous entrez comme setter, vous êtes formé, et vous évoluez vers le closing et au-delà. C'est le poste qui ouvre tout le parcours.</p>
+          </div>
+          <a href="#candidater" class="btn">Postuler</a>
+        </div>
+        <div class="poste">
+          <div>
+            <div class="poste-tag">Alternance</div>
+            <h3>Assistant(e) de direction en alternance</h3>
+            <p>Participez à un projet novateur en plein lancement. Vos missions :</p>
+            <ul>
+              <li>Gestion des dossiers de vente des équipes commerciales</li>
+              <li>Lien et suivi des dossiers avec les fournisseurs</li>
+              <li>Recrutement de masse par téléphone</li>
+              <li>Comptabilité courante</li>
+            </ul>
+            <ul>
+              <li><strong>Profil recherché :</strong> rigueur, organisation, capacité à trouver des solutions et à s'adapter.</li>
+            </ul>
+          </div>
+          <a href="#candidater" class="btn btn--ghost">Postuler</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESSUS (encre) ===================== -->
+  <section class="pad dark" id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Le processus</span>
+        <h2>Comment ça se passe.</h2>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><div class="n">1</div><h3>Vous postulez</h3><p>Envoyez votre candidature. Un CV suffit, votre motivation compte autant que votre parcours.</p></div>
+        <div class="step"><div class="n">2</div><h3>Entretien collectif</h3><p>Un premier entretien en groupe pour vous présenter le projet, l'équipe et la méthode.</p></div>
+        <div class="step"><div class="n">3</div><h3>Formation</h3><p>Vous êtes intégré et formé à la méthode CADRE, avec un accompagnement de terrain.</p></div>
+        <div class="step"><div class="n">4</div><h3>Vous démarrez</h3><p>Vous entrez sur le terrain, vous produisez, et vous êtes rémunéré à votre performance.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CANDIDATER (encre) ===================== -->
+  <section class="apply pad" id="candidater">
+    <div class="wrap reveal">
+      <span class="eyebrow">Candidater</span>
+      <h2>Prêt à apprendre et à gagner ?</h2>
+      <p>Envoyez votre candidature dès maintenant. Nous recontactons rapidement les profils qui nous parlent.</p>
+      <br>
+      <a href="mailto:recrutement@cabinet-cadre.fr?subject=Candidature%20commercial" class="apply-mail">recrutement@cabinet-cadre.fr</a>
+      <div>
+        <a href="mailto:recrutement@cabinet-cadre.fr?subject=Candidature%20commercial" class="btn">Envoyer ma candidature</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PIED DE PAGE ===================== -->
+  <footer>
+    <div class="wrap foot">
+      <div class="logo" style="gap:9px">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px">
+          <path d="M48 11 H12 V49 H48" stroke="#fbf8f1" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+        <span class="logo-name">CADRE</span>
+      </div>
+      <p>Développement commercial pour la rénovation énergétique. Meyzieu (Lyon Est). &copy; <span id="year"></span>. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>
