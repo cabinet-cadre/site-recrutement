@@ -41,6 +41,20 @@ SIREN 987 889 235, R.C.S. Bourg-en-Bresse.
 Les mentions légales complètes sont dans `mentions-legales.html`, lié depuis le
 pied de page. Toute évolution de l'entité doit y être reportée.
 
+## Référencement
+
+Le site déclare `robots.txt`, `sitemap.xml`, une adresse canonique, des balises
+de partage Open Graph et trois blocs de données structurées : l'organisation et
+les deux offres d'emploi, au format `JobPosting`, pour Google for Jobs.
+
+**À tenir à jour dans `index.html`, en bas du `<head>` :** les champs
+`datePosted` et `validThrough` de chaque offre. Une offre expirée ou fermée doit
+être retirée du balisage, faute de quoi Google sanctionne le site. La date de
+validité actuelle court jusqu'au 31 mars 2027.
+
+L'image de partage `og-image.png` et l'icône `apple-touch-icon.png` sont
+générées à partir des gabarits du dossier. Les régénérer si l'identité change.
+
 ## Points restant à suivre
 
 - La marque est **Cabinet CADRE**, déposée. Un concurrent lyonnais utilise le
