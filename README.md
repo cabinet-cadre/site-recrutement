@@ -34,11 +34,16 @@ Toute modification poussée sur `main` est en ligne en une minute environ.
   et `#c9a05a`. Typographie système. Logo, monogramme « C » en carré ouvert
   à droite, trait épais.
 
-## Points restant à trancher
+## Éditeur
 
-- La marque de ce site reste à décider, distincte du cabinet de conseil du
-  même nom, sachant qu'un concurrent lyonnais utilise déjà « CADRE ».
-- La formule « équipe jeune » présente dans la bande de culture est à valider
-  ou à reformuler, au regard du risque de discrimination à l'embauche.
-- L'adresse email de candidature et les mentions légales d'entité sont encore
-  des textes provisoires.
+LBC LE BON COURANT, SASU, exerçant sous le nom commercial Cabinet CADRE.
+SIREN 987 889 235, R.C.S. Bourg-en-Bresse.
+Les mentions légales complètes sont dans `mentions-legales.html`, lié depuis le
+pied de page. Toute évolution de l'entité doit y être reportée.
+
+## Points restant à suivre
+
+- Le nom « CADRE » est également utilisé par un concurrent lyonnais. La marque
+  de ce site est arrêtée à Cabinet CADRE, mais le sujet reste à surveiller.
+- L'adresse `recrutement@cabinet-cadre.fr` doit rester active et relevée : les
+  candidatures n'arrivent que par là, il n'y a aucun formulaire sur le site.
