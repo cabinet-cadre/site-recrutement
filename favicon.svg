@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
-  <rect width="60" height="60" fill="#141a20"/>
-  <path d="M46 14 H14 V46 H46" stroke="#c9a05a" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#B8502E"/><g fill="#FAF8F4"><rect x="19" y="19" width="26" height="5.2"/><rect x="19" y="19" width="5.2" height="26"/><rect x="19" y="39.8" width="26" height="5.2"/></g></svg>

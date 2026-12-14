@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /merci/
 
-Sitemap: https://recrutement.cabinet-cadre.fr/sitemap.xml
+Sitemap: https://cabinet-cadre.fr/sitemap-index.xml
